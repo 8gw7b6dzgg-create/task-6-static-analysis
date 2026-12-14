@@ -27,7 +27,7 @@ class AccountManager:
         self.init(serv, server_accounts_data)
 
     @staticmethod
-    def get_encoded_password(password: str = "") -> str | None:
+    def get_encoded_password(password: str | None = None) -> str | None:
         return f"encoded_{password}" if password else None
 
     def init(
