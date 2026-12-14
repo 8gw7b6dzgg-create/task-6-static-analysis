@@ -102,8 +102,6 @@ class AccountManager:
     def call_register(self, login: str, password: str) -> R:
         response = self._auth_source().register(login, password)
         errors = self._transport_errors | {R.ALREADY_INITIATED}
-        if response.code == R.SUCCEED and not response.body:
-            return R(R.INCORRECT_RESPONSE, response)
         return self._account_response(login, response, errors)
 
     def call_login(self, login: str, password: str) -> R:
@@ -111,7 +109,7 @@ class AccountManager:
         return self._account_response(login, response, self._login_errors)
 
     def _account_response(self, login: str, response: R, errors: set[int]) -> R:
-        if response.code == R.SUCCEED and isinstance(response.body, int):
+        if response.code == R.SUCCEED and type(response.body) is int:
             account = Account(login)
             account.active_session = response.body
             account.init_data_storage(self.server_accounts_data)
@@ -120,7 +118,7 @@ class AccountManager:
 
     def call_logout(self, account: Account) -> R:
         session = account.get_active_session()
-        if not session:
+        if session is None:
             return R(R.NOT_LOGGED)
         response = self._auth_source().logout(account.get_login(), session)
         return self._expected_response(response, self._logout_errors | {R.SUCCEED})
