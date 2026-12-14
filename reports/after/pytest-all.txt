@@ -1,0 +1,92 @@
+EE.....................................................................  [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of TestServerClientSystem.test_client_register_success _____
+
+self = <TestServerClientSystem.TestServerClientSystem object at 0x10d5fba10>
+
+    @pytest.fixture(scope="module", autouse=True)
+    def server_for_tests(self):
+        server_url = os.getenv("SERVER_URL")
+        if server_url:
+            yield "external-server"
+            return
+    
+        project_root = Path(__file__).resolve().parents[4]
+        server_dir = project_root / "server"
+        jar_path = server_dir / "HomeTask04Java.jar"
+    
+        process = Popen(
+            ["java", "-jar", jar_path.name],
+            cwd=str(server_dir),
+            stdin=PIPE,
+            stdout=PIPE,
+            stderr=PIPE,
+            text=True,
+        )
+    
+>       _wait_port("127.0.0.1", 7000, timeout_s=12)
+
+tests/ru/hse/client/TestServerClientSystem.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 7000, timeout_s = 12
+
+    def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
+        deadline = time.time() + timeout_s
+        while time.time() < deadline:
+            try:
+                with socket.create_connection((host, port), timeout=0.3):
+                    return
+            except OSError:
+                time.sleep(0.1)
+>       raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+E       RuntimeError: Server did not start on 127.0.0.1:7000 within 12s
+
+tests/ru/hse/client/TestServerClientSystem.py:20: RuntimeError
+______ ERROR at setup of TestServerClientSystem.test_client_login_success ______
+
+self = <TestServerClientSystem.TestServerClientSystem object at 0x10d5fba10>
+
+    @pytest.fixture(scope="module", autouse=True)
+    def server_for_tests(self):
+        server_url = os.getenv("SERVER_URL")
+        if server_url:
+            yield "external-server"
+            return
+    
+        project_root = Path(__file__).resolve().parents[4]
+        server_dir = project_root / "server"
+        jar_path = server_dir / "HomeTask04Java.jar"
+    
+        process = Popen(
+            ["java", "-jar", jar_path.name],
+            cwd=str(server_dir),
+            stdin=PIPE,
+            stdout=PIPE,
+            stderr=PIPE,
+            text=True,
+        )
+    
+>       _wait_port("127.0.0.1", 7000, timeout_s=12)
+
+tests/ru/hse/client/TestServerClientSystem.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 7000, timeout_s = 12
+
+    def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
+        deadline = time.time() + timeout_s
+        while time.time() < deadline:
+            try:
+                with socket.create_connection((host, port), timeout=0.3):
+                    return
+            except OSError:
+                time.sleep(0.1)
+>       raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+E       RuntimeError: Server did not start on 127.0.0.1:7000 within 12s
+
+tests/ru/hse/client/TestServerClientSystem.py:20: RuntimeError
+=========================== short test summary info ============================
+ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_register_success
+ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_login_success
+69 passed, 2 errors in 12.45s

@@ -1,0 +1,81 @@
+
+==================================== ERRORS ====================================
+________ ERROR collecting tests/ru/hse/client/TestServerClientSystem.py ________
+ImportError while importing test module '<tmp>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/ru/hse/client/TestServerClientSystem.py:9: in <module>
+    from ru.hse.client.Client import Client
+src/ru/hse/client/Client.py:2: in <module>
+    from ru.hse.OperationResponse import OperationResponse
+src/ru/hse/OperationResponse.py:5: in <module>
+    import javaobj
+E   ModuleNotFoundError: No module named 'javaobj'
+___ ERROR collecting tests/ru/hse/client/TestServerlessAccountManagerAuth.py ___
+ImportError while importing test module '<tmp>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:5: in <module>
+    from ru.hse.Account import Account
+src/ru/hse/Account.py:4: in <module>
+    from ru.hse.IAccountDataSource import IAccountDataSource
+src/ru/hse/IAccountDataSource.py:3: in <module>
+    from ru.hse.OperationResponse import OperationResponse
+src/ru/hse/OperationResponse.py:5: in <module>
+    import javaobj
+E   ModuleNotFoundError: No module named 'javaobj'
+___ ERROR collecting tests/ru/hse/client/TestServerlessAccountModuleData.py ____
+ImportError while importing test module '<tmp>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/ru/hse/client/TestServerlessAccountModuleData.py:6: in <module>
+    from ru.hse.Account import Account
+src/ru/hse/Account.py:4: in <module>
+    from ru.hse.IAccountDataSource import IAccountDataSource
+src/ru/hse/IAccountDataSource.py:3: in <module>
+    from ru.hse.OperationResponse import OperationResponse
+src/ru/hse/OperationResponse.py:5: in <module>
+    import javaobj
+E   ModuleNotFoundError: No module named 'javaobj'
+_ ERROR collecting tests/ru/hse/client/TestServerlessClientIntegrationAuth.py __
+ImportError while importing test module '<tmp>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:6: in <module>
+    from ru.hse.Account import Account
+src/ru/hse/Account.py:4: in <module>
+    from ru.hse.IAccountDataSource import IAccountDataSource
+src/ru/hse/IAccountDataSource.py:3: in <module>
+    from ru.hse.OperationResponse import OperationResponse
+src/ru/hse/OperationResponse.py:5: in <module>
+    import javaobj
+E   ModuleNotFoundError: No module named 'javaobj'
+_ ERROR collecting tests/ru/hse/client/TestServerlessClientIntegrationData.py __
+ImportError while importing test module '<tmp>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/ru/hse/client/TestServerlessClientIntegrationData.py:6: in <module>
+    from ru.hse.client.Client import Client
+src/ru/hse/client/Client.py:2: in <module>
+    from ru.hse.OperationResponse import OperationResponse
+src/ru/hse/OperationResponse.py:5: in <module>
+    import javaobj
+E   ModuleNotFoundError: No module named 'javaobj'
+=========================== short test summary info ============================
+ERROR tests/ru/hse/client/TestServerClientSystem.py
+ERROR tests/ru/hse/client/TestServerlessAccountManagerAuth.py
+ERROR tests/ru/hse/client/TestServerlessAccountModuleData.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationData.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!!
+no tests collected, 5 errors in 0.12s

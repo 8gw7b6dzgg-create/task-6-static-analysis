@@ -1,0 +1,7 @@
+-r requirements.txt
+black==26.1.0
+flake8==6.1.0
+flake8-cognitive-complexity==0.1.0
+pyrefly>=0.40,<1
+vulture==2.14
+bandit==1.9.2
